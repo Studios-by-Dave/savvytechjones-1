@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SectionHeading from "./SectionHeading.astro";
+import FAQ from "./FAQ.astro";
+interface Props {
+  title: string; description: string; path: string;
+  headline: string; intro: string;
+  image?: string;
+  needs: string[]; scope: string[]; limitations: string[]; faq: {q:string;a:string;}[];
+}
+const { title, description, path, headline, intro, image, needs, scope, limitations, faq } = Astro.props;
+---
+<BaseLayout title={title} description={description} path={path}>
+  <SiteHeader slot="header" />
+  <section class="surface-dark"><div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+    <div><h1>{headline}</h1><p style="max-width:720px;color:#c9d2e0;">{intro}</p></div>
+    {image && <div style="display:flex;justify-content:center;"><img src={image} alt={headline} style="max-width:100%;border-radius:12px;border:4px solid #fff;" /></div>}
+  </div></section>
+  <section><div class="container">
+    <SectionHeading title="Typical project needs" />
+    <ul>{needs.map(n=><li>{n}</li>)}</ul>
+  </div></section>
+  <section class="surface-light"><div class="container">
+    <SectionHeading title="Scope examples" />
+    <ul>{scope.map(s=><li>{s}</li>)}</ul>
+  </div></section>
+  <section><div class="container">
+    <SectionHeading title="Relevant limitations" />
+    <ul>{limitations.map(l=><li>{l}</li>)}</ul>
+  </div></section>
+  <section class="surface-light"><div class="container">
+    <SectionHeading title="Frequently asked questions" />
+    <FAQ items={faq} />
+  </div></section>
+  <section><div class="container" style="text-align:center;">
+    <h2>Ready to talk about your project?</h2>
+    <a href="/contact/" class="btn btn-primary">Let's Talk About Your Project</a>
+  </div></section>
+  <SiteFooter slot="footer" />
+</BaseLayout>

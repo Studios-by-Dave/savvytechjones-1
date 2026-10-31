@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import FAQ from "../components/FAQ.astro";
+import ConnectedOfficeIllustration from "../components/ConnectedOfficeIllustration.astro";
+
+const icons = {
+  network: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2"><rect x="3" y="3" width="18" height="6" rx="2"/><rect x="3" y="15" width="18" height="6" rx="2"/><path d="M12 9v6"/></svg>`,
+  power: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`,
+  camera: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+  office: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>`,
+};
+---
+<BaseLayout title="Savvy Tech Jones — Office Technology Infrastructure" description="Your local, all-in-one partner for office technology infrastructure. Power, networks, and security working together." path="/">
+  <SiteHeader slot="header" />
+  <section class="surface-dark">
+    <div class="container grid-2" style="align-items:center;">
+      <div>
+        <p class="eyebrow" style="color:#7aa2ff;">Office technology, brought together.</p>
+        <h1>Power. Networks. Security.<br/>One connected solution.</h1>
+        <p style="color:#c9d2e0;max-width:520px;">Savvy Tech Jones helps businesses bring their essential systems together—from Cat6 cabling and network equipment to custom camera installations and power infrastructure planning.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <a href="/contact/" class="btn btn-primary">Let's Talk About Your Project</a>
+          <a href="/services/" class="btn btn-secondary" style="color:#fff;border-color:#fff;">Explore Our Services</a>
+        </div>
+      </div>
+      <ConnectedOfficeIllustration />
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <SectionHeading eyebrow="Services" title="What we do" description="Four connected service areas, one coordinated approach." />
+      <div class="grid-4" style="margin-top:24px;">
+        <ServiceCard title="Network Infrastructure" description="Cat6 cabling, routers, switches, firewalls, and connectivity planning." href="/services/network-infrastructure/" icon={icons.network} />
+        <ServiceCard title="Power & Infrastructure" description="Power requirements planning and equipment infrastructure coordination." href="/services/power-infrastructure/" icon={icons.power} />
+        <ServiceCard title="Security Camera Systems" description="Custom camera planning, placement, cabling, and configuration." href="/services/security-camera-systems/" icon={icons.camera} />
+        <ServiceCard title="Office Technology Integration" description="Bringing cabling, network, cameras, and power into one cohesive setup." href="/services/office-technology/" icon={icons.office} />
+      </div>
+    </div>
+  </section>
+  <section class="surface-light">
+    <div class="container">
+      <SectionHeading title="Common project needs" />
+      <ul style="columns:2;max-width:760px;">
+        <li>Moving into a new office?</li>
+        <li>Need new network drops or cleaner cabling?</li>
+        <li>Upgrading routers, switches, or firewalls?</li>
+        <li>Planning a custom camera system?</li>
+        <li>Trying to bring several systems into one coordinated project?</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <SectionHeading title="The connected approach" description="A practical plan for the systems your space needs—and how they fit together." />
+      <p class="muted" style="max-width:760px;">Considering power, network equipment, cabling, and camera connectivity together leads to cleaner installations and fewer surprises. We help you plan the whole picture, not just one piece.</p>
+      <div style="margin-top:16px;"><img src="/assets/savvytechjones-server-rack-image-1.jpeg" alt="Server rack wiring" style="max-width:100%;border-radius:12px;" /></div>
+    </div>
+  </section>
+  <section class="surface-light">
+    <div class="container grid-2" style="align-items:center;">
+      <div>
+        <SectionHeading eyebrow="Meet Ryan" title="Ryan Kristopher Jones" description="The hands-on problem solver behind Savvy Tech Jones." />
+        <p class="muted">Ryan brings a hands-on approach to IT infrastructure, power systems, and custom security camera installations. He works directly with clients to understand their space and goals, then plans and installs systems that fit together.</p>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <div style="width:160px;height:160px;border-radius:50%;background:var(--color-navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:3rem;font-weight:700;">RKJ</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <SectionHeading title="Our process" />
+      <ProcessSteps steps={[
+        {title:"Discuss your space and goals",description:"We start with a conversation about what you need."},
+        {title:"Assess the requirements",description:"We review the space, systems, and constraints."},
+        {title:"Define the scope and plan",description:"You get a clear plan before any work begins."},
+        {title:"Install, configure, and walk through",description:"We complete the work and review it with you."},
+      ]} />
+    </div>
+  </section>
+  <section class="surface-light">
+    <div class="container">
+      <SectionHeading title="Frequently asked questions" />
+      <FAQ items={[
+        {q:"Do you work on new office projects?",a:"Yes—planning and installing systems for businesses moving into or updating an office is a core part of what we do."},
+        {q:"Can you upgrade an existing network?",a:"Yes. We help with new drops, cleaner cabling, and equipment upgrades."},
+        {q:"Do you install custom camera systems?",a:"Yes. We plan placement, run cabling, and configure recording and viewing."},
+        {q:"Can you coordinate multiple technology needs?",a:"Yes. Power, networking, cabling, and cameras are planned together."},
+        {q:"What information do you need to discuss a project?",a:"Your space, goals, timeline, and which systems are involved."},
+        {q:"How is power-related work scoped?",a:"Power work depends on verified qualifications, applicable requirements, and project scope. We confirm scope before defining the work."},
+      ]} />
+    </div>
+  </section>
+  <section class="surface-dark">
+    <div class="container" style="text-align:center;">
+      <h2>Let's talk about your project</h2>
+      <p style="color:#c9d2e0;">Tell Ryan what you're working on and we'll figure out the right plan.</p>
+      <a href="/contact/" class="btn btn-primary">Let's Talk About Your Project</a>
+    </div>
+  </section>
+  <SiteFooter slot="footer" />
+</BaseLayout>

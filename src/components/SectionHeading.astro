@@ -1,0 +1,9 @@
+---
+interface Props { eyebrow?: string; title: string; description?: string; align?: "left"|"center"; }
+const { eyebrow, title, description, align = "left" } = Astro.props;
+---
+<div style={`text-align:${align};max-width:760px;${align==="center"?"margin:0 auto;":""}`}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{title}</h2>
+  {description && <p class="muted">{description}</p>}
+</div>

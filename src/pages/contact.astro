@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+<BaseLayout title="Contact — Savvy Tech Jones" description="Tell Ryan what you're working on and request a consultation." path="/contact/">
+  <SiteHeader slot="header" />
+  <section class="surface-dark"><div class="container"><h1>Tell Ryan what you're working on.</h1><p style="color:#c9d2e0;">Share your project details and we'll follow up.</p></div></section>
+  <section><div class="container" style="max-width:760px;"><ContactForm /></div></section>
+  <SiteFooter slot="footer" />
+</BaseLayout>

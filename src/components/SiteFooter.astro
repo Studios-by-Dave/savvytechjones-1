@@ -1,0 +1,23 @@
+---
+import { business, hasContact } from "../config/business";
+---
+<footer>
+  <div class="container">
+    <div class="grid-2">
+      <div>
+        <strong style="color:#fff;font-family:var(--font-display);">{business.name}</strong>
+        <p style="margin-top:8px;">Your local, all-in-one partner for office technology infrastructure.</p>
+        <p class="muted" style="color:#9aa6b8;">Power. Networks. Security. All working together.</p>
+      </div>
+      <div>
+        <h4 style="color:#fff;">Contact</h4>
+        {hasContact.email && <p><a href={`mailto:${business.email}`}>{business.email}</a></p>}
+        {hasContact.phone && <p><a href={`tel:${business.phone}`}>{business.phone}</a></p>}
+        {!hasContact.email && !hasContact.phone && <p>Contact details will be published once configured.</p>}
+        <h4 style="color:#fff;margin-top:16px;">Pages</h4>
+        <p><a href="/services/">Services</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+    <p style="margin-top:32px;font-size:.85rem;color:#7a8699;">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
+  </div>
+</footer>

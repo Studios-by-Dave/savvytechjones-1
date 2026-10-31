@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://savvytechjones.com/sitemap-index.xml

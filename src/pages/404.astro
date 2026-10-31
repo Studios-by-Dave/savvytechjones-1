@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+<BaseLayout title="Page not found — Savvy Tech Jones" description="The page you requested could not be found." path="/404/">
+  <SiteHeader slot="header" />
+  <section><div class="container" style="text-align:center;padding:96px 0;">
+    <h1>Page not found</h1>
+    <p class="muted">The page you requested does not exist.</p>
+    <a href="/" class="btn btn-primary">Go home</a>
+  </div></section>
+  <SiteFooter slot="footer" />
+</BaseLayout>

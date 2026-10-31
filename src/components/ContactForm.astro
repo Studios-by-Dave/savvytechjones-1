@@ -1,0 +1,52 @@
+---
+import { business, hasContact } from "../config/business";
+const endpoint = business.formEndpoint;
+---
+<form id="contactForm" novalidate>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <label>Name *<input required name="name" type="text" /></label>
+    <label>Business name (optional)<input name="business" type="text" /></label>
+    <label>Email *<input required name="email" type="email" /></label>
+    <label>Phone (optional)<input name="phone" type="tel" /></label>
+    <label>Project location *<input required name="location" type="text" /></label>
+    <label>Desired timeframe (optional)<input name="timeframe" type="text" /></label>
+  </div>
+  <fieldset style="margin-top:16px;border:1px solid #e5e9f0;border-radius:12px;padding:16px;">
+    <legend>Service interests</legend>
+    <label><input type="checkbox" name="interests" value="network" /> Network Infrastructure</label><br/>
+    <label><input type="checkbox" name="interests" value="power" /> Power & Infrastructure</label><br/>
+    <label><input type="checkbox" name="interests" value="cameras" /> Security Camera Systems</label><br/>
+    <label><input type="checkbox" name="interests" value="office" /> Office Technology Integration</label>
+  </fieldset>
+  <label style="display:block;margin-top:16px;">Project description *<textarea required name="description" rows="5"></textarea></label>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
+  <button type="submit" class="btn btn-primary" style="margin-top:16px;">Send Inquiry</button>
+  <p id="formStatus" role="status" aria-live="polite" style="margin-top:12px;"></p>
+  {!hasContact.formEndpoint && <p class="muted" style="margin-top:8px;font-size:.85rem;">Note: This form is not yet connected to a submission endpoint. Submissions will not be delivered until FORM_ENDPOINT is configured. See README.</p>}
+</form>
+<script is:inline define:vars={{ endpoint }}>
+  const form=document.getElementById('contactForm');
+  const status=document.getElementById('formStatus');
+  form.addEventListener('submit',async (e)=>{
+    e.preventDefault();
+    // honeypot
+    if(form.website && form.website.value){ return; }
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    if(!endpoint){ status.textContent='This form is not yet connected. Please configure FORM_ENDPOINT (see README).'; status.style.color='#b45309'; return; }
+    const btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending...';
+    try {
+      const fd=new FormData(form);
+      const res=await fetch(endpoint,{method:'POST',body:fd});
+      if(!res.ok) throw new Error('Network error');
+      status.textContent='Thanks — your inquiry was sent. Ryan will be in touch.'; status.style.color='#166534';
+      form.reset();
+    } catch(err){
+      status.textContent='Something went wrong sending your inquiry. Please try again later.'; status.style.color='#b91c1c';
+    } finally { btn.disabled=false; btn.textContent='Send Inquiry'; }
+  });
+</script>
+<style>
+  label { display:block; font-weight:500; font-size:.9rem; }
+  input, textarea { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font:inherit; margin-top:4px; }
+  input:focus, textarea:focus { outline:2px solid var(--color-blue); border-color:var(--color-blue); }
+</style>

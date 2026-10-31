@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+<BaseLayout title="Privacy — Savvy Tech Jones" description="Privacy notice for Savvy Tech Jones." path="/privacy/">
+  <SiteHeader slot="header" />
+  <section><div class="container" style="max-width:760px;">
+    <h1>Privacy</h1>
+    <p>This is a draft privacy notice. Information submitted through the contact form (name, business name, email, phone, project location, service interests, project description, desired timeframe) is used to respond to your inquiry. No analytics tools are currently installed. The site owner must review this page before launch.</p>
+  </div></section>
+  <SiteFooter slot="footer" />
+</BaseLayout>

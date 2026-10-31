@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+---
+<BaseLayout title="About — Savvy Tech Jones" description="Meet Ryan Kristopher Jones, the hands-on problem solver behind Savvy Tech Jones." path="/about/">
+  <SiteHeader slot="header" />
+  <section class="surface-dark"><div class="container"><h1>About Savvy Tech Jones</h1><p style="color:#c9d2e0;max-width:720px;">A local, hands-on partner for office technology infrastructure.</p></div></section>
+  <section><div class="container grid-2" style="align-items:center;">
+    <div>
+      <h2>Ryan Kristopher Jones</h2>
+      <p>Ryan is the person behind Savvy Tech Jones. He takes a hands-on approach to IT infrastructure, power systems, and custom security camera installations, working directly with clients to understand their space and goals.</p>
+      <p class="muted">His strengths span physical infrastructure and the technology connected to it—planning, installing, organizing, connecting, and improving the systems workplaces depend on.</p>
+    </div>
+    <div style="display:flex;justify-content:center;"><img src="/assets/rkj-1.jpeg" alt="Ryan Kristopher Jones" style="width:320px;height:420px;border-radius:12px;object-fit:cover;object-position:top center;border:4px solid var(--color-navy);" /></div>
+  </div></section>
+  <SiteFooter slot="footer" />
+</BaseLayout>
