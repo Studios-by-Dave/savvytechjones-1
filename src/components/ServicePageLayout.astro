@@ -8,9 +8,10 @@ interface Props {
   title: string; description: string; path: string;
   headline: string; intro: string;
   image?: string;
+  gallery?: {src:string;alt:string;caption?:string;maxWidth?:number}[];
   needs: string[]; scope: string[]; limitations: string[]; faq: {q:string;a:string;}[];
 }
-const { title, description, path, headline, intro, image, needs, scope, limitations, faq } = Astro.props;
+const { title, description, path, headline, intro, image, gallery, needs, scope, limitations, faq } = Astro.props;
 ---
 <BaseLayout title={title} description={description} path={path}>
   <SiteHeader slot="header" />
@@ -26,6 +27,19 @@ const { title, description, path, headline, intro, image, needs, scope, limitati
     <SectionHeading title="Scope examples" />
     <ul>{scope.map(s=><li>{s}</li>)}</ul>
   </div></section>
+  {gallery && gallery.length > 0 && (
+  <section><div class="container">
+    <SectionHeading title="Power planning in practice" description="Examples of the details considered when planning power for office equipment." />
+    <div style="display:grid;gap:32px;margin-top:24px;max-width:960px;">
+      {gallery.map(g=>(
+        <figure style={`margin:0;width:100%;max-width:${g.maxWidth ?? 960}px;`}>
+          <img src={g.src} alt={g.alt} loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #e5e9f0;display:block;" />
+          {g.caption && <figcaption class="muted" style="margin-top:8px;">{g.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </div></section>
+  )}
   <section><div class="container">
     <SectionHeading title="Relevant limitations" />
     <ul>{limitations.map(l=><li>{l}</li>)}</ul>
