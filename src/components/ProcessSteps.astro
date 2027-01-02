@@ -5,8 +5,8 @@ const { steps } = Astro.props;
 ---
 <ol style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
   {steps.map((s,i)=>(
-    <li class="card">
-      <span style="display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--color-blue);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;">{i+1}</span>
+    <li class="process-card">
+      <span class="process-card__number">{i+1}</span>
       <h3>{s.title}</h3>
       <p class="muted">{s.description}</p>
     </li>

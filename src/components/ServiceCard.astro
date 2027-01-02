@@ -2,9 +2,9 @@
 interface Props { title: string; description: string; href: string; icon: string; }
 const { title, description, href, icon } = Astro.props;
 ---
-<a href={href} class="card" style="display:block;text-decoration:none;color:inherit;">
-  <div style="width:44px;height:44px;border-radius:12px;background:var(--color-blue-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px;" set:html={icon}></div>
+<a href={href} class="card service-card">
+  <div class="service-card__icon" set:html={icon}></div>
   <h3>{title}</h3>
   <p class="muted">{description}</p>
-  <span style="color:var(--color-blue);font-weight:600;font-size:.9rem;">Learn more →</span>
+  <span class="service-card__cta">Learn more <span class="service-card__arrow" aria-hidden="true">→</span></span>
 </a>

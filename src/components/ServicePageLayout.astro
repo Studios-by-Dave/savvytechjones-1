@@ -8,10 +8,12 @@ interface Props {
   title: string; description: string; path: string;
   headline: string; intro: string;
   image?: string;
+  secondaryImage?: string;
+  secondaryImageAlt?: string;
   gallery?: {src:string;alt:string;caption?:string;maxWidth?:number}[];
   needs: string[]; scope: string[]; limitations: string[]; faq: {q:string;a:string;}[];
 }
-const { title, description, path, headline, intro, image, gallery, needs, scope, limitations, faq } = Astro.props;
+const { title, description, path, headline, intro, image, secondaryImage, secondaryImageAlt, gallery, needs, scope, limitations, faq } = Astro.props;
 ---
 <BaseLayout title={title} description={description} path={path}>
   <SiteHeader slot="header" />
@@ -38,6 +40,13 @@ const { title, description, path, headline, intro, image, gallery, needs, scope,
         </figure>
       ))}
     </div>
+  </div></section>
+  )}
+  {secondaryImage && (
+  <section><div class="container">
+    <figure style="margin:0;max-width:480px;">
+      <img src={secondaryImage} alt={secondaryImageAlt ?? headline} loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #e5e9f0;display:block;" />
+    </figure>
   </div></section>
   )}
   <section><div class="container">
